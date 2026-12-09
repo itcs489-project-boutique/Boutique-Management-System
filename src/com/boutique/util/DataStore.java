@@ -31,6 +31,7 @@ public class DataStore {
     public static DataStore getInstance() {
         if (instance == null) {
             instance = new DataStore();
+            System.out.println("DataStore initialised.");
         }
         return instance;
     }
