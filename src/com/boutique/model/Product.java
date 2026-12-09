@@ -15,6 +15,7 @@ public class Product {
     private int stockQuantity;
     private boolean isActive;
     private LocalDateTime createdAt;
+    private LocalDateTime lastModified;
 
     public Product(String productId, String name, ProductCategory category,
                    String description, double price, int stockQuantity) {
@@ -26,6 +27,7 @@ public class Product {
         this.stockQuantity = stockQuantity;
         this.isActive = true;
         this.createdAt = LocalDateTime.now();
+        this.lastModified = this.createdAt;
     }
 
     public String getProductId() { return productId; }
@@ -42,6 +44,8 @@ public class Product {
     public boolean isActive() { return isActive; }
     public void setActive(boolean active) { isActive = active; }
     public LocalDateTime getCreatedAt() { return createdAt; }
+    public LocalDateTime getLastModified() { return lastModified; }
+    public void setLastModified(LocalDateTime lastModified) { this.lastModified = lastModified; }
 
     @Override
     public String toString() {
