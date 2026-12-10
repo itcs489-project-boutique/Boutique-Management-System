@@ -90,6 +90,7 @@ public class ProductService {
         Product updated = new Product(productId, trimmedName, category,
                                       desc == null ? "" : desc.trim(),
                                       price, qty);
+        updated.setCreatedAt(found.get().getCreatedAt());
         updated.setLastModified(LocalDateTime.now());
         updated.setActive(found.get().isActive());
 
