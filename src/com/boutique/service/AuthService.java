@@ -19,6 +19,7 @@ import java.util.Optional;
  */
 public class AuthService {
 
+    /** Accounts lock after 3 wrong passwords: limits brute-force guessing while tolerating typos. */
     private static final int MAX_FAILED_ATTEMPTS = 3;
     private static final int MIN_PASSWORD_LENGTH  = 8;
 
