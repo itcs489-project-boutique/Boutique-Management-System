@@ -19,8 +19,11 @@ import java.util.Optional;
  */
 public class AuthService {
 
+    /** Accounts lock after 3 wrong passwords: limits brute-force guessing while tolerating typos. */
     private static final int MAX_FAILED_ATTEMPTS = 3;
     private static final int MIN_PASSWORD_LENGTH  = 8;
+
+    private static final int MAX_USERNAME_LENGTH = 30;
 
     private final UserDAO userDAO = new UserDAO();
 
@@ -37,6 +40,9 @@ public class AuthService {
         // Validate inputs
         if (username == null || username.trim().isEmpty()) {
             return Result.failure("Username cannot be empty.");
+        }
+        if (username.trim().length() > MAX_USERNAME_LENGTH) {
+            return Result.failure("Username must be at most " + MAX_USERNAME_LENGTH + " characters.");
         }
         if (password == null || password.length() < MIN_PASSWORD_LENGTH) {
             return Result.failure("Password must be at least " + MIN_PASSWORD_LENGTH + " characters.");

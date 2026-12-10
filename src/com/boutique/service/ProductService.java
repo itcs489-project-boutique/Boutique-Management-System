@@ -6,6 +6,7 @@ import com.boutique.enums.ProductCategory;
 import com.boutique.util.IdGenerator;
 import com.boutique.util.Result;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -89,6 +90,8 @@ public class ProductService {
         Product updated = new Product(productId, trimmedName, category,
                                       desc == null ? "" : desc.trim(),
                                       price, qty);
+        updated.setCreatedAt(found.get().getCreatedAt());
+        updated.setLastModified(LocalDateTime.now());
         updated.setActive(found.get().isActive());
 
         productDAO.update(updated);
