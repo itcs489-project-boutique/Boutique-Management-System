@@ -28,7 +28,7 @@ public class DataStore {
         seedData();
     }
 
-    public static DataStore getInstance() {
+    public static synchronized DataStore getInstance() {
         if (instance == null) {
             instance = new DataStore();
             System.out.println("DataStore initialised.");
