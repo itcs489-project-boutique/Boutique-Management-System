@@ -50,7 +50,10 @@ public class CustomerService {
                     "^[\\w.+-]+@[\\w.-]+\\.[A-Za-z]{2,}$")) {
             return Result.failure("Invalid email address.");
         }
-
+        // Prevent registering customers with duplicate phone numbers.
+        if (phone != null && customerDAO.findByPhone(phone.trim()) != null) {
+            return Result.failure("Phone number already exists.");
+        }
         if (phone == null || phone.trim().isEmpty()) {
             return Result.failure("Phone number cannot be empty.");
         }
@@ -119,7 +122,12 @@ public class CustomerService {
                     "^[\\w.+-]+@[\\w.-]+\\.[A-Za-z]{2,}$")) {
             return Result.failure("Invalid email address.");
         }
-
+        // Check whether another customer owns this phone number.
+        Customer phoneOwner = phone == null ? null : customerDAO.findByPhone(phone.trim());
+        if (phoneOwner != null &&
+                !phoneOwner.getCustomerId().equals(customerId)) {
+            return Result.failure("Phone number already exists.");
+        }
         if (phone == null || phone.trim().isEmpty()) {
             return Result.failure("Phone number cannot be empty.");
         }
@@ -151,6 +159,8 @@ public class CustomerService {
         System.out.println("Customer updated: " + customerId);
         return Result.success(existing);
     }
+    
+
 
     /**
      * Deactivates an existing customer without deleting their data.
