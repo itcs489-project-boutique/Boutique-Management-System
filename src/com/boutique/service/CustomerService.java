@@ -156,7 +156,6 @@ public class CustomerService {
         if (!updatedSuccessfully) {
             return Result.failure("Customer could not be updated.");
         }
-        System.out.println("Customer updated: " + customerId);
         return Result.success(updated);
     }
     
