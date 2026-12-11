@@ -18,7 +18,7 @@ import java.util.List;
  * It communicates with CustomerDAO to access stored data.
  */
 public class CustomerService {
-
+    private static final String EMAIL_REGEX = "^[\\w.+-]+@[\\w.-]+\\.[A-Za-z]{2,}$";1
     // Data access object used for customer operations.
     private final CustomerDAO customerDAO = new CustomerDAO();
 
@@ -47,7 +47,7 @@ public class CustomerService {
 
         if (email == null ||
                 !email.trim().matches(
-                    "^[\\w.+-]+@[\\w.-]+\\.[A-Za-z]{2,}$")) {
+                    EMAIL_REGEX)) {
             return Result.failure("Invalid email address.");
         }
         // Prevent registering customers with duplicate phone numbers.
@@ -119,7 +119,7 @@ public class CustomerService {
 
         if (email == null ||
                 !email.trim().matches(
-                    "^[\\w.+-]+@[\\w.-]+\\.[A-Za-z]{2,}$")) {
+                   EMAIL_REGEX)) {
             return Result.failure("Invalid email address.");
         }
         // Check whether another customer owns this phone number.
