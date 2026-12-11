@@ -76,7 +76,6 @@ public class CustomerDetailPanel extends JPanel {
         add(Box.createVerticalStrut(10));
 
         
-        add(new JLabel("Customer ID: " + customer.getCustomerId()));
         add(Box.createVerticalStrut(10));
         
         // Placeholder until Member 3's Order module is integrated.
