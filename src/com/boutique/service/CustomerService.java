@@ -18,7 +18,7 @@ import java.util.List;
  * It communicates with CustomerDAO to access stored data.
  */
 public class CustomerService {
-
+    private static final String EMAIL_REGEX = "^[\\w.+-]+@[\\w.-]+\\.[A-Za-z]{2,}$";
     // Data access object used for customer operations.
     private final CustomerDAO customerDAO = new CustomerDAO();
 
@@ -47,10 +47,13 @@ public class CustomerService {
 
         if (email == null ||
                 !email.trim().matches(
-                    "^[\\w.+-]+@[\\w.-]+\\.[A-Za-z]{2,}$")) {
+                    EMAIL_REGEX)) {
             return Result.failure("Invalid email address.");
         }
-
+        // Prevent registering customers with duplicate phone numbers.
+        if (phone != null && customerDAO.findByPhone(phone.trim()) != null) {
+            return Result.failure("Phone number already exists.");
+        }
         if (phone == null || phone.trim().isEmpty()) {
             return Result.failure("Phone number cannot be empty.");
         }
@@ -116,10 +119,15 @@ public class CustomerService {
 
         if (email == null ||
                 !email.trim().matches(
-                    "^[\\w.+-]+@[\\w.-]+\\.[A-Za-z]{2,}$")) {
+                   EMAIL_REGEX)) {
             return Result.failure("Invalid email address.");
         }
-
+        // Check whether another customer owns this phone number.
+        Customer phoneOwner = phone == null ? null : customerDAO.findByPhone(phone.trim());
+        if (phoneOwner != null &&
+                !phoneOwner.getCustomerId().equals(customerId)) {
+            return Result.failure("Phone number already exists.");
+        }
         if (phone == null || phone.trim().isEmpty()) {
             return Result.failure("Phone number cannot be empty.");
         }
@@ -148,9 +156,10 @@ public class CustomerService {
         if (!updatedSuccessfully) {
             return Result.failure("Customer could not be updated.");
         }
-
-        return Result.success(existing);
+        return Result.success(updated);
     }
+    
+
 
     /**
      * Deactivates an existing customer without deleting their data.

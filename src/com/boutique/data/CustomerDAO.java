@@ -61,6 +61,23 @@ public class CustomerDAO {
 
         return null;
     }
+    
+    /**
+     * Finds a customer using their phone number.
+     *
+     * @param phone the customer's phone number
+     * @return the matching customer, or null if not found
+     */
+    public Customer findByPhone(String phone) {
+
+        for (Customer customer : store.getCustomers()) {
+            if (phone.equals(customer.getPhone())) {
+                return customer;
+            }
+        }
+
+        return null;
+    }
 
     /**
      * Retrieves all active customers.

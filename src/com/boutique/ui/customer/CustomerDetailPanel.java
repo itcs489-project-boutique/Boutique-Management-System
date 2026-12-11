@@ -75,6 +75,8 @@ public class CustomerDetailPanel extends JPanel {
         add(new JLabel("Registration Date: " + registrationDate));
         add(Box.createVerticalStrut(10));
 
+        
+        
         // Placeholder until Member 3's Order module is integrated.
         add(new JLabel("Total Orders: 0"));
     }
