@@ -13,7 +13,9 @@ public class PaymentService {
     private final long delayMillis;
 
     /** Standard service with the 3.5 second delay required by the project. */
-    public PaymentService() { this(3500); }
+    public PaymentService() {
+        this(3500); 
+    }
 
     /** Service with a custom delay (tests use 0). */
     public PaymentService(long delayMillis) { this.delayMillis = delayMillis; }

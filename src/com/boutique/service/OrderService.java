@@ -142,6 +142,9 @@ public class OrderService {
             return Result.failure("Delivery address is missing");
 
         List<OrderItem> items = itemDAO.findByOrderId(orderId);
+        if (items.isEmpty()) {
+              return Result.failure("Order has no items");
+        }
         for (OrderItem i : items) {
             Optional<Product> p = productDAO.findById(i.getProductId());
             if (p.isEmpty() || p.get().getStockQuantity() < i.getQuantity())
