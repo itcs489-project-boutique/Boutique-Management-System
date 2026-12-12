@@ -68,7 +68,7 @@ public class OrderService {
         
         Optional<Product> p = productDAO.findById(productId);
         if (p.isEmpty()) {
-            return Result.failure("Product not found");
+            return Result.failure("Product not found: " + productId );
         }
 
         if (!p.get().isActive()) {
