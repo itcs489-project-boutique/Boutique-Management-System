@@ -31,6 +31,7 @@ public class PaymentService {
         try { Thread.sleep(delayMillis); } 
         catch (InterruptedException e) {
             Thread.currentThread().interrupt();
+            return PaymentResult.DECLINED;
         }
         boolean declined = cardNumber != null && cardNumber.endsWith("0000");
             return declined ? PaymentResult.DECLINED : PaymentResult.APPROVED;
