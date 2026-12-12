@@ -58,23 +58,35 @@ public class OrderService {
      */
     public Result<OrderItem> addItemToOrder(String orderId, String productId, int qty) {
         Optional<Order> o = orderDAO.findById(orderId);
+            
         if (o.isEmpty()) return Result.failure("Order not found");
-        if (o.get().getStatus() != OrderStatus.CART) return Result.failure("Items can only be added while the order is in CART");
-        if (qty <= 0) return Result.failure("Quantity must be greater than zero");
+            
+        if (o.get().getStatus() != OrderStatus.CART) 
+            return Result.failure("Items can only be added while the order is in CART");
+        if (qty <= 0) 
+            return Result.failure("Quantity must be greater than zero");
+        
         Optional<Product> p = productDAO.findById(productId);
-        if (p.isEmpty() || !p.get().isActive()) return Result.failure("Product not found or inactive");
+        if (p.isEmpty()) {
+            return Result.failure("Product not found: " + productId );
+        }
+
+        if (!p.get().isActive()) {
+            return Result.failure("Product is inactive");
+        }
 
         OrderItem existing = itemDAO.findByOrderId(orderId).stream()
                 .filter(i -> i.getProductId().equals(productId)).findFirst().orElse(null);
         int newQty = qty + (existing == null ? 0 : existing.getQuantity());
-        if (newQty > p.get().getStockQuantity())
-            return Result.failure("Insufficient stock (available: " + p.get().getStockQuantity() + ")");
-
-        if (existing != null) {
+            if (newQty > p.get().getStockQuantity())
+                return Result.failure("Insufficient stock (available: " + p.get().getStockQuantity() + ")");
+            
+            if (existing != null) {
             existing.setQuantity(newQty);
             itemDAO.update(existing);
             return Result.success(existing);
         }
+        
         OrderItem item = new OrderItem(IdGenerator.nextItemId(), orderId, productId, qty, p.get().getPrice());
         itemDAO.save(item);
         return Result.success(item);
@@ -104,12 +116,13 @@ public class OrderService {
 
     /** FR4.2: stores the delivery address on the order (not on the customer profile). */
     public Result<Order> setDeliveryAddress(String orderId, String address) {
-        Optional<Order> o = orderDAO.findById(orderId);
-        if (o.isEmpty()) return Result.failure("Order not found");
-        if (o.get().getStatus() != OrderStatus.PENDING) return Result.failure("Order is not in checkout");
-        if (address == null || address.isBlank()) return Result.failure("Address is required");
-        o.get().setDeliveryAddress(address.trim());
-        orderDAO.update(o.get());
+        
+    Optional<Order> o = orderDAO.findById(orderId);
+    if (o.isEmpty()) return Result.failure("Order not found");
+    if (o.get().getStatus() != OrderStatus.PENDING) return Result.failure("Order is not in checkout");
+    if (address == null || address.isBlank()) return Result.failure("Address is required");
+    o.get().setDeliveryAddress(address.trim());
+    orderDAO.update(o.get());
         return Result.success(o.get());
     }
 
@@ -147,8 +160,16 @@ public class OrderService {
         }
         for (OrderItem i : items) {
             Optional<Product> p = productDAO.findById(i.getProductId());
-            if (p.isEmpty() || p.get().getStockQuantity() < i.getQuantity())
-                return Result.failure("Not enough stock for product " + i.getProductId());
+            if (p.isEmpty()) {
+    return Result.failure("Product not found");
+} 
+ if  (!p.get().isActive()) {
+       return Result.failure("Product is inactive:  "  + i.getProductId());
+   }
+
+if (p.get().getStockQuantity() < i.getQuantity()) {
+    return Result.failure("Not enough stock for product " + i.getProductId());
+}
         }
         for (OrderItem i : items) {
             Product p = productDAO.findById(i.getProductId()).get();
