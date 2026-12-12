@@ -162,7 +162,10 @@ public class OrderService {
             Optional<Product> p = productDAO.findById(i.getProductId());
             if (p.isEmpty()) {
     return Result.failure("Product not found");
-}
+} 
+ if  (!p.get().isActive()) {
+       return Result.failure("Product is inactive:  "  + i.getProductId());
+   }
 
 if (p.get().getStockQuantity() < i.getQuantity()) {
     return Result.failure("Not enough stock for product " + i.getProductId());
