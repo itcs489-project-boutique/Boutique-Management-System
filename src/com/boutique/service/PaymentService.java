@@ -33,7 +33,10 @@ public class PaymentService {
             Thread.currentThread().interrupt();
             return PaymentResult.DECLINED;
         }
-        boolean declined = cardNumber != null && cardNumber.endsWith("0000");
+      boolean declined =
+    cardNumber == null ||
+    !cardNumber.matches("[0-9]{16}") ||
+    cardNumber.endsWith("0000");
             return declined ? PaymentResult.DECLINED : PaymentResult.APPROVED;
     }
 }
