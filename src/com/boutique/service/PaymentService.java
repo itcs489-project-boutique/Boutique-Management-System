@@ -12,9 +12,11 @@ public class PaymentService {
 
     private final long delayMillis;
 
-    /** Standard service with the 3.5 second delay required by the project. */
-    public PaymentService() {
-        this(3500); 
+    /** Standard service with the 3.5-second delay required by the project. */
+    
+     public PaymentService()
+    {
+          this(3500); 
     }
 
     /** Service with a custom delay (tests use 0). */
@@ -26,12 +28,15 @@ public class PaymentService {
      * @return APPROVED, or DECLINED when the number ends in 0000
      */
     public PaymentResult process(String cardNumber) {
-        try {
-            Thread.sleep(delayMillis);
-        } catch (InterruptedException e) {
+        try { Thread.sleep(delayMillis); } 
+        catch (InterruptedException e) {
             Thread.currentThread().interrupt();
+            return PaymentResult.DECLINED;
         }
-        return (cardNumber != null && cardNumber.endsWith("0000"))
-                ? PaymentResult.DECLINED : PaymentResult.APPROVED;
+      boolean declined =
+    cardNumber == null ||
+    !cardNumber.matches("[0-9]{16}") ||
+    cardNumber.endsWith("0000");
+            return declined ? PaymentResult.DECLINED : PaymentResult.APPROVED;
     }
 }
